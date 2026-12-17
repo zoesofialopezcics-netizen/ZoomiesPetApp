@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "897651321859",
+    "project_id": "zoomies-app-55bb5",
+    "storage_bucket": "zoomies-app-55bb5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:897651321859:android:55a310f9d618865181f236",
+        "android_client_info": {
+          "package_name": "com.example.zoomiespetapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJ02pw8MkXGG3n213uL8YGToSCTLN8Qy8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
