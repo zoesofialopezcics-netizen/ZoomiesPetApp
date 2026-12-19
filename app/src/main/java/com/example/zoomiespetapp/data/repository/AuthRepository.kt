@@ -4,6 +4,7 @@ import com.example.zoomiespetapp.data.FirebaseRefs
 import com.google.firebase.auth.AuthResult
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.GoogleAuthProvider
 
 class AuthRepository(
     private val auth: FirebaseAuth = FirebaseRefs.auth
@@ -22,6 +23,13 @@ class AuthRepository(
 
     fun signIn(email: String, password: String, onResult: (Result<FirebaseUser>) -> Unit) {
         auth.signInWithEmailAndPassword(email, password)
+            .addOnSuccessListener { onResult(it.toUserResult()) }
+            .addOnFailureListener { onResult(Result.failure(it)) }
+    }
+
+    // The ID token comes from Credential Manager's Google sign-in sheet.
+    fun signInWithGoogle(idToken: String, onResult: (Result<FirebaseUser>) -> Unit) {
+        auth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null))
             .addOnSuccessListener { onResult(it.toUserResult()) }
             .addOnFailureListener { onResult(Result.failure(it)) }
     }

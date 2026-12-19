@@ -39,6 +39,8 @@ class SignUpActivity : AppCompatActivity() {
     private lateinit var etPassword: TextInputEditText
     private lateinit var etConfirmPassword: TextInputEditText
     private lateinit var btnSignUp: MaterialButton
+    private lateinit var btnGoogle: MaterialButton
+    private val googleSignInHelper by lazy { GoogleSignInHelper(this) }
     private lateinit var tvGoToSignIn: TextView
     private lateinit var progress: ProgressBar
 
@@ -77,6 +79,8 @@ class SignUpActivity : AppCompatActivity() {
             }
         }
 
+        btnGoogle = findViewById(R.id.btn_google)
+        btnGoogle.setOnClickListener { continueWithGoogle() }
         btnSignUp.setOnClickListener { attemptSignUp() }
         tvGoToSignIn.setOnClickListener { finish() }
     }
@@ -144,6 +148,7 @@ class SignUpActivity : AppCompatActivity() {
     private fun setLoading(isLoading: Boolean) {
         progress.visibility = if (isLoading) View.VISIBLE else View.GONE
         btnSignUp.isEnabled = !isLoading
+        btnGoogle.isEnabled = !isLoading
         tvGoToSignIn.isEnabled = !isLoading
         listOf(etFullname, etUsername, etEmail, etPassword, etConfirmPassword)
             .forEach { it.isEnabled = !isLoading }
@@ -152,6 +157,13 @@ class SignUpActivity : AppCompatActivity() {
     private fun showError(error: Throwable, messageRes: Int) {
         Log.w(TAG, "Sign-up request failed", error)
         Toast.makeText(this, messageRes, Toast.LENGTH_LONG).show()
+    }
+
+    private fun continueWithGoogle() {
+        setLoading(true)
+        googleSignInHelper.signIn { result ->
+            if (showGoogleSignInOutcome(result)) openHome() else setLoading(false)
+        }
     }
 
     private fun openHome() {

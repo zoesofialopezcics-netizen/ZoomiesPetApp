@@ -48,4 +48,10 @@
     <string name="error_too_many_requests">Too many attempts. Please wait a moment and try again.</string>
     <string name="error_profile_save_failed">We couldn\'t set up your profile. Please try again.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="auth_divider_or">or</string>
+    <string name="action_continue_with_google">Continue with Google</string>
+    <string name="message_welcome_new">Welcome to Zoomies, @%1$s!</string>
+    <string name="error_google_failed">Google sign-in didn\'t work. Please try again.</string>
+    <string name="error_google_no_account">Add a Google account to this device first, then try again.</string>
+    <string name="error_google_unavailable">Google sign-in isn\'t available on this device.</string>
 </resources>

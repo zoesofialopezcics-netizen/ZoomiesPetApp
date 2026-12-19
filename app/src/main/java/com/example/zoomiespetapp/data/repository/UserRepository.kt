@@ -34,6 +34,14 @@ class UserRepository(
             .addOnFailureListener { onResult(Result.failure(it)) }
     }
 
+    fun isUsernameTaken(username: String, onResult: (Result<Boolean>) -> Unit) {
+        users.whereEqualTo(User.FIELD_USERNAME, username)
+            .limit(1)
+            .get()
+            .addOnSuccessListener { onResult(Result.success(!it.isEmpty)) }
+            .addOnFailureListener { onResult(Result.failure(it)) }
+    }
+
     fun getUser(uid: String, onResult: (Result<User?>) -> Unit) {
         users.document(uid)
             .get()

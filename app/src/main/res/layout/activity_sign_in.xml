@@ -113,6 +113,8 @@
             android:layout_marginTop="8dp"
             android:text="@string/sign_in_action" />
 
+        <include layout="@layout/view_google_sign_in" />
+
         <ProgressBar
             android:id="@+id/progress_sign_in"
             android:layout_width="32dp"
