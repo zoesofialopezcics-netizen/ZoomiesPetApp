@@ -85,6 +85,7 @@ service cloud.firestore {
         && request.resource.data.post_id == postId
         && request.resource.data.description is string
         && request.resource.data.description.size() <= 500
+        && request.resource.data.get('media_type', 'photo') in ['photo', 'video']
         && request.resource.data.likes_count == 0
         && request.resource.data.comments_count == 0;
       allow update: if isSignedIn() && (
@@ -98,6 +99,19 @@ service cloud.firestore {
       allow read: if isSignedIn();
       allow create: if createsOwnDoc()
         && getAfter(postPath(postId)).data.user_id == request.auth.uid;
+      allow update: if false;
+      allow delete: if ownsExistingDoc();
+    }
+
+    match /tbl_post_video_chunks/{chunkId} {
+      allow read: if isSignedIn();
+      allow create: if createsOwnDoc()
+        && request.resource.data.post_id is string
+        && request.resource.data.chunk_index is int
+        && request.resource.data.chunk_index >= 0
+        && request.resource.data.chunk_index < 20
+        && chunkId == request.resource.data.post_id + '_' + string(request.resource.data.chunk_index)
+        && request.resource.data.chunk_data is string;
       allow update: if false;
       allow delete: if ownsExistingDoc();
     }

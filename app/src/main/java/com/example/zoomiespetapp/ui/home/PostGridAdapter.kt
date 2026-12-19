@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.zoomiespetapp.R
 import com.example.zoomiespetapp.data.model.PetPost
 import com.example.zoomiespetapp.ui.common.Base64ImageLoader
+import com.example.zoomiespetapp.ui.common.formatDuration
 
 class PostGridAdapter(
     private val onPostClick: (PetPost) -> Unit
@@ -28,16 +29,34 @@ class PostGridAdapter(
 
     inner class PostViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val ivPhoto: ImageView = itemView.findViewById(R.id.iv_post_photo)
+        private val badgeVideo: View = itemView.findViewById(R.id.badge_video)
+        private val tvVideoDuration: TextView = itemView.findViewById(R.id.tv_video_duration)
         private val tvCaption: TextView = itemView.findViewById(R.id.tv_post_caption)
         private val tvUsername: TextView = itemView.findViewById(R.id.tv_post_username)
 
         fun bind(post: PetPost) {
             val context = itemView.context
-            // Heights follow the photo's shape (within limits) for the Pinterest-style grid.
+            // Heights follow the media's shape (within limits) for the Pinterest-style grid.
             val ratio = post.photoRatio.coerceIn(MIN_RATIO, MAX_RATIO)
-            (ivPhoto.layoutParams as ConstraintLayout.LayoutParams).dimensionRatio = "1:$ratio"
-            ivPhoto.requestLayout()
+            val targetRatio = "1:$ratio"
+            val lp = ivPhoto.layoutParams as ConstraintLayout.LayoutParams
+            if (lp.dimensionRatio != targetRatio) {
+                lp.dimensionRatio = targetRatio
+                ivPhoto.requestLayout()
+            }
             Base64ImageLoader.load(ivPhoto, post.photoThumb)
+
+            if (post.isVideo) {
+                badgeVideo.visibility = View.VISIBLE
+                if (post.videoDurationMs > 0L) {
+                    tvVideoDuration.text = formatDuration(post.videoDurationMs)
+                    tvVideoDuration.visibility = View.VISIBLE
+                } else {
+                    tvVideoDuration.visibility = View.GONE
+                }
+            } else {
+                badgeVideo.visibility = View.GONE
+            }
 
             tvCaption.text = post.description
             tvCaption.visibility = if (post.description.isBlank()) View.GONE else View.VISIBLE

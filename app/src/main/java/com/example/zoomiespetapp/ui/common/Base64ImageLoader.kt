@@ -22,15 +22,16 @@ object Base64ImageLoader {
             return
         }
 
-        val key = "${base64.length}:${base64.hashCode()}"
-        view.setTag(R.id.tag_image_key, key)
-
+        val key = fastKey(base64)
         val cached = cache.get(key)
         if (cached != null) {
+            if (view.getTag(R.id.tag_image_key) == key && view.drawable != null) return
+            view.setTag(R.id.tag_image_key, key)
             showBitmap(view, cached)
             return
         }
 
+        view.setTag(R.id.tag_image_key, key)
         showPlaceholder(view, placeholder)
         Background.run({ decode(base64) }) { result ->
             val bitmap = result.getOrNull() ?: return@run
@@ -40,11 +41,29 @@ object Base64ImageLoader {
         }
     }
 
+    fun putCache(base64: String, bitmap: Bitmap) {
+        if (base64.isBlank()) return
+        cache.put(fastKey(base64), bitmap)
+    }
+
     fun decode(base64: String): Bitmap? = try {
         val bytes = Base64.decode(base64, Base64.DEFAULT)
-        BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+        val options = BitmapFactory.Options().apply {
+            inPreferredConfig = Bitmap.Config.RGB_565
+        }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
     } catch (e: IllegalArgumentException) {
         null
+    }
+
+    private fun fastKey(base64: String): String {
+        val len = base64.length
+        if (len <= 96) return "$len:$base64"
+        val mid = len / 2
+        val head = base64.substring(0, 32)
+        val center = base64.substring(mid - 16, mid + 16)
+        val tail = base64.substring(len - 32, len)
+        return "$len:$head:$center:$tail"
     }
 
     private fun showBitmap(view: ImageView, bitmap: Bitmap) {

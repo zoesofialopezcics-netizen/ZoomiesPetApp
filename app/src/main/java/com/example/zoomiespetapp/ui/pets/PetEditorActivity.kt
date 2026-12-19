@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
@@ -39,6 +40,7 @@ class PetEditorActivity : AppCompatActivity() {
     private var existingPet: Pet? = null
     private var pickedPhotoUri: Uri? = null
     private var pickedPhotoData: String? = null
+    private var photoPickGeneration = 0
 
     private lateinit var ivPhoto: ShapeableImageView
     private lateinit var tilName: TextInputLayout
@@ -120,14 +122,27 @@ class PetEditorActivity : AppCompatActivity() {
     }
 
     private fun encodePickedPhoto(uri: Uri) {
+        val generation = ++photoPickGeneration
         pickedPhotoUri = uri
+        pickedPhotoData = null
+        progress.visibility = View.VISIBLE
         Background.run({
-            ImageEncoder.encode(this, uri, ImageEncoder.THUMB_MAX_DIMENSION, ImageEncoder.THUMB_MAX_BYTES)
+            ImageEncoder.encodeWithPreview(
+                applicationContext,
+                uri,
+                ImageEncoder.THUMB_MAX_DIMENSION,
+                ImageEncoder.THUMB_MAX_BYTES
+            )
         }) { result ->
+            if (isFinishing || isDestroyed || generation != photoPickGeneration) return@run
+            progress.visibility = View.GONE
             result
-                .onSuccess { encoded ->
+                .onSuccess { (encoded, preview) ->
                     pickedPhotoData = encoded.base64
-                    Base64ImageLoader.load(ivPhoto, encoded.base64)
+                    Base64ImageLoader.putCache(encoded.base64, preview)
+                    ivPhoto.setTag(R.id.tag_image_key, null)
+                    ivPhoto.scaleType = ImageView.ScaleType.CENTER_CROP
+                    ivPhoto.setImageBitmap(preview)
                 }
                 .onFailure { error ->
                     Log.w(TAG, "Pet photo encoding failed", error)

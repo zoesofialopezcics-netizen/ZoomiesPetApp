@@ -9,6 +9,7 @@ object FirebaseRefs {
     const val PETS = "tbl_pets"
     const val PET_POSTS = "tbl_pet_posts"
     const val POST_PHOTOS = "tbl_post_photos"
+    const val POST_VIDEO_CHUNKS = "tbl_post_video_chunks"
     const val POST_LIKES = "tbl_post_likes"
     const val EVENTS = "tbl_events"
     const val TIPS = "tbl_tips"

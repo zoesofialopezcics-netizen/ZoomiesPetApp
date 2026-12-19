@@ -12,6 +12,8 @@
     <string name="post_title">Post</string>
     <string name="cd_back">Back</string>
     <string name="cd_post_photo">Pet photo</string>
+    <string name="cd_video_badge">Video post</string>
+    <string name="cd_video_player">Pet video</string>
     <string name="cd_like">Like</string>
     <string name="cd_unlike">Unlike</string>
     <string name="cd_share">Share</string>
@@ -28,7 +30,7 @@
     <string name="share_post_chooser">Share post</string>
     <string name="action_delete_post">Delete post</string>
     <string name="delete_post_title">Delete this post?</string>
-    <string name="delete_post_message">This post and its photo will be removed for everyone.</string>
+    <string name="delete_post_message">This post and its media will be removed for everyone.</string>
     <string name="action_delete">Delete</string>
     <string name="action_cancel">Cancel</string>
     <string name="message_post_deleted">Post deleted</string>
@@ -36,14 +38,23 @@
     <string name="error_like_failed">Couldn\'t update your like. Please try again.</string>
 
     <string name="create_post_title">New post</string>
-    <string name="add_photo_prompt">Tap to add a photo of your pet</string>
+    <string name="add_photo_prompt">Tap to add a photo or video of your pet</string>
+    <string name="add_media_hint">Photos or short videos up to 15s</string>
+    <string name="change_media">Change</string>
+    <string name="video_trim_notice">Videos longer than 15s are automatically trimmed.</string>
+    <string name="video_preparing">Preparing video…</string>
+    <string name="video_uploading">Uploading video (%1$d/%2$d)…</string>
     <string name="hint_tag_pet">Tag a pet (optional)</string>
     <string name="no_pet_tagged">No pet tagged</string>
     <string name="hint_caption">Caption</string>
     <string name="action_post">Post</string>
+    <string name="action_retry">Retry</string>
     <string name="message_post_created">Posted!</string>
-    <string name="error_photo_required">Add a photo first</string>
+    <string name="error_photo_required">Add a photo or video first</string>
     <string name="error_photo_unreadable">That image couldn\'t be opened. Try a different one.</string>
+    <string name="error_video_unreadable">That video couldn\'t be opened. Try a different one.</string>
+    <string name="error_video_too_large">That video is too large to upload. Try a shorter clip.</string>
+    <string name="error_video_load_failed">Couldn\'t load this video right now.</string>
     <string name="error_caption_too_long">Captions can be up to 500 characters</string>
 
     <string name="account_my_posts">My posts</string>
