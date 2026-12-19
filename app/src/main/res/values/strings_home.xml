@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_account">Account</string>
+
+    <string name="feed_empty">No posts yet. Be the first to share your pet\'s zoomies!</string>
+    <string name="cd_new_post">Create a new post</string>
+    <string name="unknown_user">pet lover</string>
+    <string name="username_handle">\@%1$s</string>
+
+    <string name="post_title">Post</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_post_photo">Pet photo</string>
+    <string name="cd_like">Like</string>
+    <string name="cd_unlike">Unlike</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_avatar">Profile picture</string>
+    <string name="posted_on">Posted on %1$s</string>
+    <string name="post_with_pet">with %1$s</string>
+    <plurals name="likes_count">
+        <item quantity="one">%1$d like</item>
+        <item quantity="other">%1$d likes</item>
+    </plurals>
+    <string name="share_post_subject">A pet moment on Zoomies</string>
+    <string name="share_post_text">Check out @%1$s\'s pet on Zoomies: %2$s</string>
+    <string name="share_post_chooser">Share post</string>
+    <string name="action_delete_post">Delete post</string>
+    <string name="delete_post_title">Delete this post?</string>
+    <string name="delete_post_message">This post and its photo will be removed for everyone.</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="message_post_deleted">Post deleted</string>
+    <string name="error_post_not_found">This post is no longer available</string>
+    <string name="error_like_failed">Couldn\'t update your like. Please try again.</string>
+
+    <string name="create_post_title">New post</string>
+    <string name="add_photo_prompt">Tap to add a photo of your pet</string>
+    <string name="hint_tag_pet">Tag a pet (optional)</string>
+    <string name="no_pet_tagged">No pet tagged</string>
+    <string name="hint_caption">Caption</string>
+    <string name="action_post">Post</string>
+    <string name="message_post_created">Posted!</string>
+    <string name="error_photo_required">Add a photo first</string>
+    <string name="error_photo_unreadable">That image couldn\'t be opened. Try a different one.</string>
+    <string name="error_caption_too_long">Captions can be up to 500 characters</string>
+
+    <string name="account_my_posts">My posts</string>
+    <string name="account_no_posts">You haven\'t posted yet. Tap + on the home feed to share one.</string>
+    <string name="account_no_pets">No pets added yet</string>
+    <string name="cd_settings">Settings</string>
+    <string name="action_manage_pets">Manage pets</string>
+    <string name="action_sign_out">Sign out</string>
+
+    <string name="manage_pets_title">My pets</string>
+    <string name="manage_pets_empty">Add your first pet so you can tag them in posts.</string>
+    <string name="action_add_pet">Add pet</string>
+    <string name="pet_editor_new_title">Add a pet</string>
+    <string name="pet_editor_edit_title">Edit pet</string>
+    <string name="change_pet_photo">Tap to choose a photo</string>
+    <string name="hint_pet_name">Pet name</string>
+    <string name="hint_species">Type of pet</string>
+    <string name="hint_breed">Breed (optional)</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete_pet">Delete pet</string>
+    <string name="delete_pet_title">Delete %1$s?</string>
+    <string name="delete_pet_message">Posts that tagged this pet will stay up.</string>
+    <string name="message_pet_saved">Pet saved</string>
+    <string name="message_pet_deleted">Pet deleted</string>
+    <string name="pet_species_breed">%1$s · %2$s</string>
+    <string name="error_pet_name_required">Enter your pet\'s name</string>
+    <string name="error_pet_name_too_long">Pet names can be up to 30 characters</string>
+    <string name="error_species_required">Choose the type of pet</string>
+    <string name="error_breed_too_long">Breed can be up to 40 characters</string>
+    <string name="error_pet_not_found">This pet no longer exists</string>
+    <string name="error_load_failed">Couldn\'t load this right now. Check your connection.</string>
+    <string name="error_save_failed">Couldn\'t save. Please try again.</string>
+</resources>

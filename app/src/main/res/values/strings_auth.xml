@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brand_name">Zoomies</string>
+    <string name="brand_tagline">Zoom in on your pet\'s best moments</string>
+
+    <string name="sign_in_title">Welcome back</string>
+    <string name="sign_in_subtitle">Sign in to see what your fur friends are up to.</string>
+    <string name="sign_in_action">Sign in</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="no_account_prompt">New to Zoomies?</string>
+    <string name="go_to_sign_up">Create an account</string>
+
+    <string name="sign_up_title">Create your account</string>
+    <string name="sign_up_subtitle">Join other pet lovers sharing their pets\' zoomies.</string>
+    <string name="sign_up_action">Sign up</string>
+    <string name="has_account_prompt">Already have an account?</string>
+    <string name="go_to_sign_in">Sign in</string>
+
+    <string name="hint_fullname">Full name</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="helper_username">3–20 characters: lowercase letters, numbers, . or _</string>
+    <string name="helper_password">At least 8 characters</string>
+    <string name="cd_logo">Zoomies logo</string>
+
+    <string name="message_account_created">Account created. Welcome to Zoomies!</string>
+    <string name="message_welcome_back">Welcome back, @%1$s!</string>
+    <string name="message_signed_in">Signed in successfully</string>
+    <string name="message_reset_sent">If an account exists for that email, a reset link is on its way.</string>
+
+    <string name="error_fullname_required">Enter your full name</string>
+    <string name="error_fullname_too_long">Full name must be 50 characters or fewer</string>
+    <string name="error_username_required">Choose a username</string>
+    <string name="error_username_invalid">Use 3–20 lowercase letters, numbers, . or _</string>
+    <string name="error_email_required">Enter your email</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_password_required">Enter your password</string>
+    <string name="error_password_too_short">Password must be at least 8 characters</string>
+    <string name="error_confirm_password_required">Re-enter your password</string>
+    <string name="error_passwords_do_not_match">Passwords do not match</string>
+
+    <string name="error_email_in_use">An account with this email already exists</string>
+    <string name="error_password_weak">That password is too weak. Try a longer one.</string>
+    <string name="error_invalid_login">Incorrect email or password</string>
+    <string name="error_network">No internet connection. Please try again.</string>
+    <string name="error_too_many_requests">Too many attempts. Please wait a moment and try again.</string>
+    <string name="error_profile_save_failed">We couldn\'t set up your profile. Please try again.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>
