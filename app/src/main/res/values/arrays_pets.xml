@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Stored lowercase in Firestore (e.g. "dog") to match the existing tbl_pets data. -->
+    <string-array name="pet_species">
+        <item>Dog</item>
+        <item>Cat</item>
+        <item>Bird</item>
+        <item>Fish</item>
+        <item>Rabbit</item>
+        <item>Hamster</item>
+        <item>Snake</item>
+        <item>Spider</item>
+        <item>Other</item>
+    </string-array>
+</resources>

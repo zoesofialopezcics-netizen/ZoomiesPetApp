@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="event_categories">
+        <item>Playdate</item>
+        <item>Meetup</item>
+        <item>Contest</item>
+        <item>Adoption drive</item>
+        <item>Other</item>
+    </string-array>
+</resources>

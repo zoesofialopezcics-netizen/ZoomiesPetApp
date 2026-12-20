@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light-only so the cream Figma palette stays readable when the device is in dark mode. -->
+    <style name="Theme.ZoomiesPetApp.Brand" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/zoomies_brown</item>
+        <item name="colorOnPrimary">@color/zoomies_surface</item>
+        <item name="colorPrimaryContainer">@color/zoomies_yellow</item>
+        <item name="colorOnPrimaryContainer">@color/zoomies_brown</item>
+        <item name="colorSecondary">@color/zoomies_yellow</item>
+        <item name="colorOnSecondary">@color/zoomies_brown</item>
+        <item name="colorSurface">@color/zoomies_surface</item>
+        <item name="colorOnSurface">@color/zoomies_brown</item>
+        <item name="colorOnSurfaceVariant">@color/zoomies_brown_muted</item>
+        <item name="colorOutline">@color/zoomies_outline</item>
+        <item name="colorError">@color/zoomies_error</item>
+        <item name="colorOnBackground">@color/zoomies_brown</item>
+        <item name="colorSurfaceContainer">@color/zoomies_surface</item>
+        <item name="android:colorBackground">@color/zoomies_cream</item>
+        <item name="android:windowBackground">@color/zoomies_cream</item>
+        <item name="textInputStyle">@style/Widget.Zoomies.TextInputLayout</item>
+        <item name="materialButtonStyle">@style/Widget.Zoomies.Button</item>
+        <item name="bottomNavigationStyle">@style/Widget.Zoomies.BottomNavigation</item>
+        <item name="materialCardViewStyle">@style/Widget.Zoomies.Card</item>
+    </style>
+
+    <style name="Widget.Zoomies.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/zoomies_surface</item>
+        <item name="itemIconTint">@color/zoomies_brown</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Zoomies.BottomNavigation.Indicator</item>
+        <item name="labelVisibilityMode">unlabeled</item>
+    </style>
+
+    <style name="Widget.Zoomies.BottomNavigation.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/zoomies_yellow</item>
+    </style>
+
+    <style name="Widget.Zoomies.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/zoomies_surface</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <style name="Widget.Zoomies.IconButton" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="backgroundTint">@color/zoomies_yellow</item>
+        <item name="iconTint">@color/zoomies_brown</item>
+    </style>
+
+    <style name="Widget.Zoomies.IconButton.Plain" parent="Widget.Material3.Button.IconButton">
+        <item name="iconTint">@color/zoomies_brown</item>
+    </style>
+
+    <style name="TextAppearance.Zoomies.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/zoomies_brown</item>
+    </style>
+
+    <style name="TextAppearance.Zoomies.Section" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/zoomies_brown</item>
+    </style>
+
+    <style name="Widget.Zoomies.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/zoomies_surface</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+    </style>
+
+    <style name="Widget.Zoomies.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="cornerRadius">28dp</item>
+    </style>
+
+    <style name="TextAppearance.Zoomies.Title" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/zoomies_brown</item>
+    </style>
+
+    <style name="TextAppearance.Zoomies.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/zoomies_brown_muted</item>
+    </style>
+
+    <style name="TextAppearance.Zoomies.Link" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/zoomies_brown</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

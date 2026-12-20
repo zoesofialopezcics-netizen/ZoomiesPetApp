@@ -15,12 +15,71 @@
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+        </activity>
+        <activity
+            android:name=".ui.auth.SignInActivity"
+            android:exported="true"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.auth.SignUpActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.auth.SignInActivity"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.home.HomeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand" />
+        <activity
+            android:name=".ui.post.PostDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.home.HomeActivity"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand" />
+        <activity
+            android:name=".ui.post.CreatePostActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.home.HomeActivity"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.pets.ManagePetsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.home.HomeActivity"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand" />
+        <activity
+            android:name=".ui.pets.PetEditorActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.pets.ManagePetsActivity"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.comments.CommentsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.events.EventEditorActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.home.HomeActivity"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.tips.TipEditorActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.home.HomeActivity"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.profile.UserProfileActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ZoomiesPetApp.Brand" />
     </application>
 
 </manifest>

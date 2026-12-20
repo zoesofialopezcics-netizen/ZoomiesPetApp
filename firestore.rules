@@ -1,0 +1,168 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // The document being written belongs to the signed-in user.
+    function createsOwnDoc() {
+      return isOwner(request.resource.data.user_id);
+    }
+
+    function ownsExistingDoc() {
+      return isOwner(resource.data.user_id);
+    }
+
+    function changesOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    function textUpTo(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+
+    // Counters may only move by one per write.
+    function stepsByOne(field) {
+      let before = resource.data.get(field, 0);
+      let after = request.resource.data.get(field, 0);
+      return after == before + 1 || after == before - 1;
+    }
+
+    function postPath(postId) {
+      return /databases/$(database)/documents/tbl_pet_posts/$(postId);
+    }
+
+    function likePath(postId) {
+      return /databases/$(database)/documents/tbl_post_likes/$(postId + '_' + request.auth.uid);
+    }
+
+    // +1 only when the user's like document is created in the same write, -1 only when it is removed.
+    function likeMatchesCount(postId) {
+      let before = resource.data.get('likes_count', 0);
+      let after = request.resource.data.get('likes_count', 0);
+      let likedBefore = exists(likePath(postId));
+      let likedAfter = existsAfter(likePath(postId));
+      return (!likedBefore && likedAfter && after == before + 1)
+        || (likedBefore && !likedAfter && after == before - 1);
+    }
+
+    function commentParentPath(data) {
+      return data.parent_type == 'tip'
+        ? /databases/$(database)/documents/tbl_tips/$(data.parent_id)
+        : /databases/$(database)/documents/tbl_pet_posts/$(data.parent_id);
+    }
+
+    match /tbl_users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId)
+        && request.resource.data.user_id == userId
+        && request.resource.data.username is string;
+      allow update: if isOwner(userId)
+        && request.resource.data.user_id == resource.data.user_id;
+      allow delete: if false;
+    }
+
+    match /tbl_pets/{petId} {
+      allow read: if isSignedIn();
+      allow create: if createsOwnDoc()
+        && textUpTo(request.resource.data.name, 30);
+      allow update: if ownsExistingDoc()
+        && request.resource.data.user_id == resource.data.user_id
+        && textUpTo(request.resource.data.name, 30);
+      allow delete: if ownsExistingDoc();
+    }
+
+    match /tbl_pet_posts/{postId} {
+      allow read: if isSignedIn();
+      allow create: if createsOwnDoc()
+        && request.resource.data.post_id == postId
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.get('media_type', 'photo') in ['photo', 'video']
+        && request.resource.data.likes_count == 0
+        && request.resource.data.comments_count == 0;
+      allow update: if isSignedIn() && (
+        (changesOnly(['likes_count']) && likeMatchesCount(postId))
+        || (changesOnly(['comments_count']) && stepsByOne('comments_count'))
+      );
+      allow delete: if ownsExistingDoc();
+    }
+
+    match /tbl_post_photos/{postId} {
+      allow read: if isSignedIn();
+      allow create: if createsOwnDoc()
+        && getAfter(postPath(postId)).data.user_id == request.auth.uid;
+      allow update: if false;
+      allow delete: if ownsExistingDoc();
+    }
+
+    match /tbl_post_video_chunks/{chunkId} {
+      allow read: if isSignedIn();
+      allow create: if createsOwnDoc()
+        && request.resource.data.post_id is string
+        && request.resource.data.chunk_index is int
+        && request.resource.data.chunk_index >= 0
+        && request.resource.data.chunk_index < 20
+        && chunkId == request.resource.data.post_id + '_' + string(request.resource.data.chunk_index)
+        && request.resource.data.chunk_data is string;
+      allow update: if false;
+      allow delete: if ownsExistingDoc();
+    }
+
+    match /tbl_post_likes/{likeId} {
+      allow read: if isSignedIn();
+      allow create: if createsOwnDoc()
+        && likeId == request.resource.data.post_id + '_' + request.auth.uid;
+      allow update: if false;
+      allow delete: if ownsExistingDoc();
+    }
+
+    match /tbl_events/{eventId} {
+      allow read: if isSignedIn();
+      allow create: if createsOwnDoc()
+        && textUpTo(request.resource.data.title, 60)
+        && textUpTo(request.resource.data.location, 80)
+        && request.resource.data.event_date is timestamp
+        && request.resource.data.attendee_ids == [request.auth.uid];
+      // Anyone signed in may add or remove only themselves from the attendee list.
+      allow update: if isSignedIn()
+        && changesOnly(['attendee_ids'])
+        && request.resource.data.attendee_ids.toSet()
+             .difference(resource.data.attendee_ids.toSet()).hasOnly([request.auth.uid])
+        && resource.data.attendee_ids.toSet()
+             .difference(request.resource.data.attendee_ids.toSet()).hasOnly([request.auth.uid]);
+      allow delete: if ownsExistingDoc();
+    }
+
+    match /tbl_tips/{tipId} {
+      allow read: if isSignedIn();
+      allow create: if createsOwnDoc()
+        && request.resource.data.type in ['tip', 'question']
+        && textUpTo(request.resource.data.content, 500)
+        && request.resource.data.comments_count == 0;
+      allow update: if isSignedIn()
+        && changesOnly(['comments_count'])
+        && stepsByOne('comments_count');
+      allow delete: if ownsExistingDoc();
+    }
+
+    match /tbl_comments/{commentId} {
+      allow read: if isSignedIn();
+      allow create: if createsOwnDoc()
+        && request.resource.data.parent_type in ['post', 'tip']
+        && textUpTo(request.resource.data.content, 300)
+        && exists(commentParentPath(request.resource.data));
+      // The author can delete a comment, and so can the owner of the post or tip it is on.
+      allow delete: if ownsExistingDoc()
+        || get(commentParentPath(resource.data)).data.user_id == request.auth.uid;
+      allow update: if false;
+    }
+  }
+}

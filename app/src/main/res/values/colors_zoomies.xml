@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zoomies_cream">#FFFBEA</color>
+    <color name="zoomies_yellow">#F7D978</color>
+    <color name="zoomies_yellow_soft">#FBEBB5</color>
+    <color name="zoomies_brown">#5B3A21</color>
+    <color name="zoomies_brown_muted">#7D6450</color>
+    <color name="zoomies_outline">#E3D3B0</color>
+    <color name="zoomies_surface">#FFFFFF</color>
+    <color name="zoomies_error">#B3261E</color>
+    <color name="zoomies_like">#D9534F</color>
+</resources>

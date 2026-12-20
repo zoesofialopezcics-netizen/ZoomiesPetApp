@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_events">Events</string>
+    <string name="tab_tips">Tips</string>
+
+    <string name="comments_title">Comments</string>
+    <string name="comments_empty">No comments yet. Start the conversation!</string>
+    <string name="hint_add_comment">Add a comment…</string>
+    <string name="cd_send_comment">Send comment</string>
+    <string name="cd_comments">Comments</string>
+    <plurals name="comments_count">
+        <item quantity="one">%1$d comment</item>
+        <item quantity="other">%1$d comments</item>
+    </plurals>
+    <string name="delete_comment_title">Delete this comment?</string>
+    <string name="error_comment_required">Write something first</string>
+    <string name="error_comment_too_long">Comments can be up to 300 characters</string>
+    <string name="view_profile">View profile</string>
+
+    <string name="hint_search_events">Search events</string>
+    <string name="section_my_events">My events</string>
+    <string name="section_more_events">More events</string>
+    <string name="events_empty">No upcoming events yet. Plan a playdate!</string>
+    <string name="action_new_event">New event</string>
+    <string name="cd_join_event">Add to my events</string>
+    <string name="cd_leave_event">Remove from my events</string>
+    <string name="event_when">When: %1$s</string>
+    <string name="event_where">Where: %1$s</string>
+    <string name="event_hosted_by">%1$s · hosted by \@%2$s</string>
+    <string name="delete_event_title">Delete this event?</string>
+    <string name="delete_event_message">It will be removed from everyone\'s list.</string>
+    <string name="message_event_created">Event created</string>
+    <string name="message_event_deleted">Event deleted</string>
+
+    <string name="event_editor_title">New event</string>
+    <string name="hint_event_title">Event name</string>
+    <string name="hint_event_category">Type of event</string>
+    <string name="hint_event_date">Date</string>
+    <string name="hint_event_time">Time</string>
+    <string name="hint_event_location">Where</string>
+    <string name="hint_event_details">Details (optional)</string>
+    <string name="action_create_event">Create event</string>
+    <string name="error_event_title_required">Give your event a name</string>
+    <string name="error_event_title_too_long">Event names can be up to 60 characters</string>
+    <string name="error_category_required">Choose the type of event</string>
+    <string name="error_date_required">Pick a date</string>
+    <string name="error_time_required">Pick a time</string>
+    <string name="error_event_in_past">Pick a time that hasn\'t passed yet</string>
+    <string name="error_location_required">Say where it will happen</string>
+    <string name="error_location_too_long">Locations can be up to 80 characters</string>
+    <string name="error_details_too_long">Details can be up to 300 characters</string>
+
+    <string name="hint_search_tips">Search tips and questions</string>
+    <string name="section_my_tips">My tips and questions</string>
+    <string name="section_other_tips">From other pet owners</string>
+    <string name="tips_empty">No tips or questions yet. Share what you know!</string>
+    <string name="action_new_tip">Ask or share</string>
+    <string name="tip_label">Tip</string>
+    <string name="question_label">Question</string>
+    <string name="view_comments_count">View comments (%1$d)</string>
+    <string name="tip_byline">\@%1$s · %2$s</string>
+    <string name="delete_tip_title">Delete this post?</string>
+    <string name="delete_tip_message">Its comments will be removed too.</string>
+    <string name="message_tip_posted">Posted!</string>
+    <string name="message_deleted">Deleted</string>
+
+    <string name="tip_editor_title">Share with fur parents</string>
+    <string name="hint_tip_content">Your tip or question</string>
+    <string name="helper_tip">e.g. favorite dog food, a great groomer, or a health question</string>
+    <string name="error_tip_required">Write your tip or question</string>
+    <string name="error_tip_too_long">Posts can be up to 500 characters</string>
+
+    <string name="search_no_matches">Nothing matches your search</string>
+    <string name="hint_search">Search accounts</string>
+    <string name="search_prompt">Find pet lovers by username, or pick a pet type to browse photos.</string>
+    <string name="search_no_accounts">No accounts match that username</string>
+    <string name="search_no_posts">No posts tagged with that pet type yet</string>
+
+    <string name="profile_title">Profile</string>
+    <string name="profile_posts">Posts</string>
+    <string name="profile_no_posts">No posts yet</string>
+    <string name="error_user_not_found">This account couldn\'t be found</string>
+</resources>
