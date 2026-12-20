@@ -1,5 +1,6 @@
 package com.example.zoomiespetapp.ui.post
 
+import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
@@ -91,6 +92,10 @@ class CreatePostActivity : AppCompatActivity() {
         if (uri != null) loadSelectedMedia(uri)
     }
 
+    private val openMediaDocument = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) loadSelectedMedia(uri)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableLightEdgeToEdge()
@@ -145,7 +150,15 @@ class CreatePostActivity : AppCompatActivity() {
     }
 
     private fun launchMediaPicker() {
-        pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
+        try {
+            pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
+        } catch (_: ActivityNotFoundException) {
+            try {
+                openMediaDocument.launch(arrayOf("image/*", "video/*"))
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(this, R.string.error_no_media_picker, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun loadAuthorDetails() {

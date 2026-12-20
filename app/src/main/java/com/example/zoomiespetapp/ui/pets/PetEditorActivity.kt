@@ -1,5 +1,6 @@
 package com.example.zoomiespetapp.ui.pets
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -57,6 +58,10 @@ class PetEditorActivity : AppCompatActivity() {
         if (uri != null) encodePickedPhoto(uri)
     }
 
+    private val openPhotoDocument = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) encodePickedPhoto(uri)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableLightEdgeToEdge()
@@ -78,9 +83,7 @@ class PetEditorActivity : AppCompatActivity() {
         progress = findViewById(R.id.progress_pet_editor)
 
         Base64ImageLoader.load(ivPhoto, null)
-        ivPhoto.setOnClickListener {
-            pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-        }
+        ivPhoto.setOnClickListener { launchPhotoPicker() }
         etName.doAfterTextChanged { tilName.error = null }
         actvSpecies.doAfterTextChanged { tilSpecies.error = null }
         etBreed.doAfterTextChanged { tilBreed.error = null }
@@ -98,6 +101,18 @@ class PetEditorActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         pickedPhotoUri?.let { outState.putParcelable(STATE_PHOTO_URI, it) }
+    }
+
+    private fun launchPhotoPicker() {
+        try {
+            pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        } catch (_: ActivityNotFoundException) {
+            try {
+                openPhotoDocument.launch(arrayOf("image/*"))
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(this, R.string.error_no_media_picker, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun loadPet(petId: String, fillFields: Boolean) {
